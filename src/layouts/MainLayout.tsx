@@ -6,11 +6,11 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-100">
-      <header className="border-b border-neutral-800">
+    <div className="flex min-h-screen flex-col bg-app text-foreground">
+      <header className="border-b border-line">
         <nav
           aria-label="Navigasi utama"
-          className="mx-auto flex max-w-7xl flex-wrap items-center gap-6 px-6 py-5"
+          className="mx-auto flex max-w-site flex-wrap items-center gap-6 px-6 py-5"
         >
           {NAVIGATION_ITEMS.map((item) => (
             <NavLink
@@ -18,7 +18,9 @@ export default function MainLayout() {
               to={item.path}
               end={item.path === ROUTES.HOME}
               className={({ isActive }) =>
-                isActive ? 'text-emerald-400' : 'text-neutral-400 hover:text-white'
+                isActive
+                  ? 'font-medium text-brand-light'
+                  : 'text-secondary transition-colors hover:text-foreground'
               }
             >
               {item.label}
@@ -27,11 +29,11 @@ export default function MainLayout() {
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
+      <main className="mx-auto w-full max-w-site flex-1 px-6 py-12">
         <Outlet />
       </main>
 
-      <footer className="border-t border-neutral-800 px-6 py-6 text-center text-sm text-neutral-500">
+      <footer className="border-t border-line px-6 py-6 text-center text-sm text-muted">
         © {CURRENT_YEAR} Critic Agent
       </footer>
     </div>

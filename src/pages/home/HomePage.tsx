@@ -1,15 +1,23 @@
-import Section from '@/components/common/Section'
-import SectionHeading from '@/components/common/SectionHeading'
+import HeroSection from '@/components/home/HeroSection'
+import ProblemSection from '@/components/home/ProblemSection'
+import FeaturesSection from '@/components/home/FeaturesSection'
+import HowItWorksSection from '@/components/home/HowItWorksSection'
+import CodeComparisonSection from '@/components/home/CodeComparisonSection'
+import EvaluationSection from '@/components/home/EvaluationSection'
+import TechnologySection from '@/components/home/TechnologySection'
+import CTASection from '@/components/home/CTASection'
 
 export default function HomePage() {
   return (
-    <Section spacing="lg">
-      <SectionHeading
-        as="h1"
-        eyebrow="AI-Powered Developer Tool"
-        title="Critic Agent"
-        description="Automated evaluation and revision of AI-generated Laravel REST API controllers."
-      />
-    </Section>
+    <>
+      <HeroSection />
+      <ProblemSection />
+      <FeaturesSection />
+      <HowItWorksSection />
+      <CodeComparisonSection />
+      <EvaluationSection />
+      <TechnologySection />
+      <CTASection />
+    </>
   )
 }

@@ -1,4 +1,16 @@
-# React + TypeScript + Vite
+# Critic Agent Website
+
+Critic Agent is a promotional website for reviewing and refining AI-generated Laravel REST API controllers. The site includes an interactive demo, service plans, and an approval-based order workflow.
+
+The [public Vercel deployment](https://critic-agent-website.vercel.app) runs a React, TypeScript, and Vite frontend with Vercel Functions, Supabase PostgreSQL, and Midtrans Snap Sandbox. Phase 11 deployment verification is complete for the tested Sandbox flow. Live commercial payments remain disabled.
+
+## Local development
+
+1. Install the locked dependencies with `npm ci`.
+2. For order and payment development, create `.env.local` from `.env.example` and follow the [payment setup guide](docs/PAYMENT_SETUP.md).
+3. Run `npm run dev` for the frontend and local API adapter.
+
+Run `npm run check`, `npm run test:orders`, and `npm run build` before proposing a release.
 
 ## Interactive Demo
 
@@ -16,15 +28,8 @@ Monaco is loaded on demand through the default `@monaco-editor/loader` configura
 
 `/order` records service requests. Private order and payment links authorize access to status. An operator verifies the requirements and approves the request before Midtrans Snap Sandbox can open. Critic Agent processing and delivery are handled manually by the team.
 
-- [Database, development, deployment, and sandbox payment setup](docs/PAYMENT_SETUP.md)
+- [Database, deployment, Sandbox payment setup, and Phase 11 verification record](docs/PAYMENT_SETUP.md)
 - [Operator workflow, fulfillment, and operational policies](docs/ORDER_WORKFLOW.md)
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
 ## React Compiler
 

@@ -1,6 +1,6 @@
 # Order and fulfillment
 
-Phase 9 is sandbox-only. Customers submit a request at /order and store a private status link. They send requirements through the official WhatsApp channel after submission. The team reviews requirements before approving checkout. No files are accepted by the website.
+The deployed checkout uses Midtrans Sandbox. Customers submit a request at `/order` and save a private status link. They send requirements through the official WhatsApp channel after submission. The team reviews requirements before approving checkout. Files are exchanged through the service workflow outside the website.
 
 ## Operator workflow
 

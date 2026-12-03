@@ -4,6 +4,7 @@ import PricingComparison from '@/components/pricing/PricingComparison'
 import PricingCTA from '@/components/pricing/PricingCTA'
 import PricingFAQ from '@/components/pricing/PricingFAQ'
 import PricingPlans from '@/components/pricing/PricingPlans'
+import ServiceDeliverables from '@/components/order/ServiceDeliverables'
 
 export default function PricingPage() {
   return (
@@ -22,6 +23,9 @@ export default function PricingPage() {
       </Section>
       <PricingPlans />
       <PricingComparison />
+      <Section spacing="md">
+        <ServiceDeliverables />
+      </Section>
       <PricingFAQ />
       <PricingCTA />
     </>

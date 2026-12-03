@@ -8,9 +8,16 @@ Monaco is loaded on demand through the default `@monaco-editor/loader` configura
 
 ## Pricing and About
 
-- `/pricing` presents introductory service offers. Plan IDs, prices, coverage, and order URLs live in `src/data/pricing.ts`. Plan links use `/order?plan=<id>` with `single-controller`, `controller-bundle`, or `installation-support`. The current Order page is a placeholder for Phase 9.
-- Set the official WhatsApp number in `src/constants/contact.ts` using international digits without a plus sign, spaces, or separators. When the number is blank or invalid, Contact Us links to Order.
+- `/pricing` presents introductory service offers. Prices and controller quantities live in `shared/pricing.ts`. Plan links use `/order?plan=<id>` with `single-controller`, `controller-bundle`, or `installation-support`.
+- Set the official WhatsApp number through `VITE_WHATSAPP_NUMBER` using international digits without a plus sign, spaces, or separators. When the number is blank or invalid, Contact Us links to Order.
 - `/about` presents the Laravel CRUD REST API research scope, methodology, and a single Products Controller example. Add verified team roles, local photo paths, descriptions, and social links to `TEAM_MEMBERS` in `src/data/about.ts` as available. The recorded research example and website demo use separate datasets.
+
+## Order and payment
+
+`/order` records service requests. Private order and payment links authorize access to status. An operator verifies the requirements and approves the request before Midtrans Snap Sandbox can open. Critic Agent processing and delivery are handled manually by the team.
+
+- [Database, development, deployment, and sandbox payment setup](docs/PAYMENT_SETUP.md)
+- [Operator workflow, fulfillment, and operational policies](docs/ORDER_WORKFLOW.md)
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

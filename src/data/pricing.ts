@@ -1,4 +1,5 @@
 import { ROUTES } from '@/constants/routes'
+import { PLAN_PRICING } from '../../shared/pricing.ts'
 import type {
   BillingUnit,
   PricingFAQItem,
@@ -36,8 +37,7 @@ const evaluationFeatures = [
 export const PRICING_PLANS = {
   'single-controller': {
     name: 'Single Controller',
-    price: 10_000,
-    controllerCount: 1,
+    ...PLAN_PRICING['single-controller'],
     billingUnit: 'controller',
     description:
       'Pemeriksaan dan perbaikan controller CRUD REST API Laravel berdasarkan spesifikasi fungsional.',
@@ -47,8 +47,7 @@ export const PRICING_PLANS = {
   },
   'controller-bundle': {
     name: 'Controller Bundle',
-    price: 40_000,
-    controllerCount: 5,
+    ...PLAN_PRICING['controller-bundle'],
     billingUnit: 'controller-package',
     description:
       'Pemeriksaan dan perbaikan controller Laravel untuk beberapa resource dalam satu proyek.',
@@ -58,8 +57,7 @@ export const PRICING_PLANS = {
   },
   'installation-support': {
     name: 'Installation & Assistance',
-    price: 50_000,
-    controllerCount: 0,
+    ...PLAN_PRICING['installation-support'],
     billingUnit: 'installation-package',
     description:
       'Bantuan instalasi dan konfigurasi Critic Agent agar dapat dijalankan secara mandiri pada perangkat pengguna.',
@@ -154,7 +152,7 @@ export const PRICING_FAQ = [
   {
     question: 'How do I place an order?',
     answer:
-      'Pilih layanan untuk membuka halaman Order dengan paket yang sesuai. Halaman Order saat ini berfungsi sebagai tujuan navigasi paket. Pengiriman formulir dan pembayaran belum tersedia.',
+      'Pilih layanan dan kirim formulir pengajuan. Simpan tautan privat untuk memantau status. Pembayaran Midtrans Sandbox tersedia setelah tim menyetujui pengajuan.',
     link: { to: ROUTES.ORDER, label: 'Open Order Page' },
   },
 ] satisfies readonly PricingFAQItem[]

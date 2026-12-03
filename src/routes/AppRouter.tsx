@@ -8,7 +8,6 @@ import Section from '@/components/common/Section'
 import Button from '@/components/ui/Button'
 
 import HomePage from '@/pages/home/HomePage'
-import OrderPage from '@/pages/order/OrderPage'
 import NotFoundPage from '@/pages/not-found/NotFoundPage'
 
 import { ROUTES } from '@/constants/routes'
@@ -16,6 +15,8 @@ import { ROUTES } from '@/constants/routes'
 const DemoPage = lazy(() => import('@/pages/demo/DemoPage'))
 const PricingPage = lazy(() => import('@/pages/pricing/PricingPage'))
 const AboutPage = lazy(() => import('@/pages/about/AboutPage'))
+const OrderPage = lazy(() => import('@/pages/order/OrderPage'))
+const OrderStatusPage = lazy(() => import('@/pages/order/OrderStatusPage'))
 
 function DeferredPage({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -77,7 +78,30 @@ export default function AppRouter() {
             }
           />
 
-          <Route path={ROUTES.ORDER} element={<OrderPage />} />
+          <Route
+            path={ROUTES.ORDER}
+            element={
+              <DeferredPage key={ROUTES.ORDER} title="Order">
+                <OrderPage />
+              </DeferredPage>
+            }
+          />
+          <Route
+            path={ROUTES.ORDER_STATUS}
+            element={
+              <DeferredPage key={ROUTES.ORDER_STATUS} title="Order Status">
+                <OrderStatusPage />
+              </DeferredPage>
+            }
+          />
+          <Route
+            path={ROUTES.PAYMENT_STATUS}
+            element={
+              <DeferredPage key={ROUTES.PAYMENT_STATUS} title="Payment Status">
+                <OrderStatusPage payment />
+              </DeferredPage>
+            }
+          />
 
           <Route path="*" element={<NotFoundPage />} />
         </Route>

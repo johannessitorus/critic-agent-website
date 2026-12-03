@@ -22,7 +22,7 @@ export default function PricingCTA() {
         <p id="pricing-contact-status" className="mt-2 text-sm text-secondary">
           {whatsappUrl
             ? 'Konsultasikan cakupan evaluasi atau kebutuhan instalasi sebelum memesan.'
-            : 'Kontak WhatsApp resmi belum tersedia. Halaman Order masih dalam pengembangan.'}
+            : 'Kontak WhatsApp resmi belum tersedia. Anda dapat mengajukan pemesanan melalui halaman Order.'}
         </p>
       </div>
       <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap">

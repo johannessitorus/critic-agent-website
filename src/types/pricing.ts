@@ -1,4 +1,4 @@
-export type PricingPlanId = 'single-controller' | 'controller-bundle' | 'installation-support'
+export type { PricingPlanId } from '../../shared/pricing.ts'
 export type BillingUnit = 'controller' | 'controller-package' | 'installation-package'
 
 export type PricingFeature = {

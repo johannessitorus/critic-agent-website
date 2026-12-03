@@ -60,14 +60,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Document and scroll behavior */
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--navbar-height);
+    scroll-padding-top: 5.5rem;
   }
 
+  /* Application layout */
   body {
     min-width: 320px;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     background-color: var(--color-background);
     color: var(--color-text-primary);
@@ -78,8 +81,10 @@
 
   #root {
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
+  /* Heading typography */
   h1,
   h2,
   h3,
@@ -116,10 +121,12 @@
     font-size: var(--font-size-base);
   }
 
+  /* Paragraph typography */
   p {
     line-height: var(--line-height-relaxed);
   }
 
+  /* Code typography */
   code,
   pre,
   kbd,
@@ -127,6 +134,7 @@
     font-family: var(--font-code);
   }
 
+  /* Form elements */
   button,
   input,
   textarea,
@@ -142,8 +150,16 @@
     cursor: not-allowed;
   }
 
+  /* Links */
   a {
     text-decoration: none;
+  }
+
+  /* Responsive media */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   img,
@@ -151,16 +167,19 @@
     vertical-align: middle;
   }
 
+  /* Text selection */
   ::selection {
     background-color: var(--color-primary);
     color: var(--color-text-inverse);
   }
 
+  /* Keyboard accessibility */
   :focus-visible {
     outline: 2px solid var(--color-primary-light);
     outline-offset: 4px;
   }
 
+  /* Scrollbar appearance */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border-strong) var(--color-background);
@@ -169,44 +188,6 @@
 
 /* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-/* Responsive and accessibility foundation */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-body {
-  min-width: 320px;
-}
-
-#root {
-  min-height: 100dvh;
-}
-
-img,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

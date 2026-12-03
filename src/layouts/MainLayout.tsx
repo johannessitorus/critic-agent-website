@@ -1,41 +1,29 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { NAVIGATION_ITEMS } from '@/constants/navigation'
-import { ROUTES } from '@/constants/routes'
+import { Outlet } from 'react-router-dom'
 
-const CURRENT_YEAR = new Date().getFullYear()
+import ScrollRestoration from '@/components/common/ScrollRestoration'
+import Footer from '@/components/footer/Footer'
+import Navbar from '@/components/navigation/Navbar'
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-app text-foreground">
-      <header className="border-b border-line">
-        <nav
-          aria-label="Navigasi utama"
-          className="mx-auto flex max-w-site flex-wrap items-center gap-6 px-6 py-5"
-        >
-          {NAVIGATION_ITEMS.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === ROUTES.HOME}
-              className={({ isActive }) =>
-                isActive
-                  ? 'font-medium text-brand-light'
-                  : 'text-secondary transition-colors hover:text-foreground'
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
+    <div className="flex min-h-dvh flex-col bg-app text-foreground">
+      <ScrollRestoration />
 
-      <main className="mx-auto w-full max-w-site flex-1 px-6 py-12">
+      {/* Accessibility skip link */}
+      <a
+        href="#main-content"
+        className="sr-only z-[100] rounded-md bg-brand px-4 py-3 font-medium text-inverse focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+      >
+        Skip to main content
+      </a>
+
+      <Navbar />
+
+      <main id="main-content" tabIndex={-1} className="w-full min-w-0 flex-1">
         <Outlet />
       </main>
 
-      <footer className="border-t border-line px-6 py-6 text-center text-sm text-muted">
-        © {CURRENT_YEAR} Critic Agent
-      </footer>
+      <Footer />
     </div>
   )
 }

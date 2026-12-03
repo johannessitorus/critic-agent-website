@@ -1,6 +1,11 @@
 ﻿import { ROUTES } from '@/constants/routes'
 
-export const NAVIGATION_ITEMS = [
+export interface NavigationItem {
+  label: string
+  path: string
+}
+
+export const NAVIGATION_ITEMS: NavigationItem[] = [
   {
     label: 'Home',
     path: ROUTES.HOME,
@@ -21,4 +26,21 @@ export const NAVIGATION_ITEMS = [
     label: 'Order',
     path: ROUTES.ORDER,
   },
-] as const
+]
+
+export const PRIMARY_NAVIGATION_ITEMS = NAVIGATION_ITEMS.filter(
+  (item) => item.path !== ROUTES.ORDER,
+)
+
+export const NAVIGATION_ACTIONS = {
+  order: {
+    label: 'Order',
+    path: ROUTES.ORDER,
+  },
+  demo: {
+    label: 'Try Demo',
+    path: ROUTES.DEMO,
+  },
+} as const
+
+export const FOOTER_TECHNOLOGIES = ['Laravel', 'Python', 'Qwen2.5-7B-Instruct', 'Ollama'] as const

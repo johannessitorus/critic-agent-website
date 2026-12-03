@@ -1,0 +1,31 @@
+import ActionLink from '@/components/common/ActionLink'
+import Section from '@/components/common/Section'
+import { ROUTES } from '@/constants/routes'
+
+export default function AboutCTA() {
+  return (
+    <Section
+      spacing="md"
+      bordered
+      variant="surface"
+      aria-labelledby="about-next"
+      containerClassName="flex flex-wrap items-center justify-between gap-5"
+    >
+      <div className="max-w-xl">
+        <h2 id="about-next" className="text-2xl">
+          See the Evaluation Workflow
+        </h2>
+        <p className="mt-2 text-sm text-secondary">
+          Bandingkan controller sebelum dan sesudah revisi di simulasi interaktif, atau lihat
+          cakupan layanan yang ditawarkan.
+        </p>
+      </div>
+      <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap">
+        <ActionLink to={ROUTES.DEMO}>Try Interactive Demo</ActionLink>
+        <ActionLink to={ROUTES.PRICING} variant="outline">
+          Explore Pricing
+        </ActionLink>
+      </div>
+    </Section>
+  )
+}

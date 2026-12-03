@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import ContentErrorBoundary from '@/components/common/ContentErrorBoundary'
@@ -13,6 +13,9 @@ const LOAD_TIMEOUT_MS = 12000
 export default function DemoEditorViewport({ fallback, children }: DemoEditorViewportProps) {
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const [loaderReady, setLoaderReady] = useState(false)
+  const markReady = useCallback(() => {
+    setState((current) => (current === 'loading' ? 'ready' : current))
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -73,11 +76,7 @@ export default function DemoEditorViewport({ fallback, children }: DemoEditorVie
                 className="absolute inset-0 min-w-0"
                 style={{ visibility: state === 'ready' ? 'visible' : 'hidden' }}
               >
-                <Suspense fallback={null}>
-                  {children(() =>
-                    setState((current) => (current === 'loading' ? 'ready' : current)),
-                  )}
-                </Suspense>
+                <Suspense fallback={null}>{children(markReady)}</Suspense>
               </div>
             )}
           </>

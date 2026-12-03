@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react'
-import { DiffEditor } from '@monaco-editor/react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { loader } from '@monaco-editor/react'
 import type { editor } from 'monaco-editor'
 import { MONACO_OPTIONS } from '@/components/demo/monacoOptions'
 
@@ -11,6 +11,7 @@ interface MonacoDiffProps {
 
 const DIFF_OPTIONS = {
   ...MONACO_OPTIONS,
+  theme: 'vs-dark',
   originalEditable: false,
   originalAriaLabel: 'Original Controller diff',
   modifiedAriaLabel: 'Revised Controller diff',
@@ -21,21 +22,43 @@ const DIFF_OPTIONS = {
 } satisfies editor.IStandaloneDiffEditorConstructionOptions
 
 export default function MonacoDiff({ original, revised, onReady }: MonacoDiffProps) {
-  const diffEditor = useRef<editor.IStandaloneDiffEditor | null>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [failure, setFailure] = useState<Error>()
 
   useLayoutEffect(() => {
-    return () => {
-      const instance = diffEditor.current
-      const models = instance?.getModel()
-      if (!instance || !models) return
+    let active = true
+    let instance: editor.IStandaloneDiffEditor | undefined
+    let originalModel: editor.ITextModel | undefined
+    let modifiedModel: editor.ITextModel | undefined
 
-      // Monaco requires detaching both models before the React wrapper disposes the widget.
-      instance.setModel(null)
-      models.original.dispose()
-      models.modified.dispose()
-      diffEditor.current = null
+    void loader
+      .init()
+      .then((monaco) => {
+        if (!active || !containerRef.current) return
+
+        const before = monaco.editor.createModel(original, 'php')
+        originalModel = before
+        const after = monaco.editor.createModel(revised, 'php')
+        modifiedModel = after
+        const widget = monaco.editor.createDiffEditor(containerRef.current, DIFF_OPTIONS)
+        instance = widget
+        widget.setModel({ original: before, modified: after })
+        onReady()
+      })
+      .catch(() => {
+        if (active) setFailure(new Error('Monaco Diff Editor failed to initialize'))
+      })
+
+    return () => {
+      active = false
+      instance?.setModel(null)
+      instance?.dispose()
+      originalModel?.dispose()
+      modifiedModel?.dispose()
     }
-  }, [])
+  }, [original, revised, onReady])
+
+  if (failure) throw failure
 
   return (
     <div className="flex h-full min-w-0 flex-col">
@@ -43,20 +66,7 @@ export default function MonacoDiff({ original, revised, onReady }: MonacoDiffPro
         <span className="text-status-error">− Removed</span>
         <span className="text-brand-light">+ Added</span>
       </div>
-      <div className="min-h-0 min-w-0 flex-1">
-        <DiffEditor
-          language="php"
-          theme="vs-dark"
-          original={original}
-          modified={revised}
-          loading={null}
-          options={DIFF_OPTIONS}
-          onMount={(instance) => {
-            diffEditor.current = instance
-            onReady()
-          }}
-        />
-      </div>
+      <div ref={containerRef} className="min-h-0 min-w-0 flex-1" />
     </div>
   )
 }

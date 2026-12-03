@@ -6,6 +6,12 @@ The `/demo` route runs a frontend-only simulation with predefined Laravel `store
 
 Monaco is loaded on demand through the default `@monaco-editor/loader` configuration, which retrieves Monaco 0.55.1 from jsDelivr. The syntax-highlighted code and diff editors therefore require CDN access. On a load failure or after 12 seconds, a read-only text viewer is shown. Evaluation and exports are available independently of the CDN.
 
+## Pricing and About
+
+- `/pricing` presents introductory service offers. Plan IDs, prices, coverage, and order URLs live in `src/data/pricing.ts`. Plan links use `/order?plan=<id>` with `single-controller`, `controller-bundle`, or `installation-support`. The current Order page is a placeholder for Phase 9.
+- Set the official WhatsApp number in `src/constants/contact.ts` using international digits without a plus sign, spaces, or separators. When the number is blank or invalid, Contact Us links to Order.
+- `/about` presents the Laravel CRUD REST API research scope, methodology, and a single Products Controller example. Add verified team roles, local photo paths, descriptions, and social links to `TEAM_MEMBERS` in `src/data/about.ts` as available. The recorded research example and website demo use separate datasets.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

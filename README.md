@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## Interactive Demo
+
+The `/demo` route runs a frontend-only simulation with predefined Laravel `store()` examples, feedback, revisions, and scores. It exports the revised PHP source and a JSON simulation report.
+
+Monaco is loaded on demand through the default `@monaco-editor/loader` configuration, which retrieves Monaco 0.55.1 from jsDelivr. The syntax-highlighted code and diff editors therefore require CDN access. On a load failure or after 12 seconds, a read-only text viewer is shown. Evaluation and exports are available independently of the CDN.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

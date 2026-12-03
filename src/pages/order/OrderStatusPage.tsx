@@ -149,7 +149,11 @@ function StatusContent({ access, payment }: { access: PrivateAccess; payment: bo
             <>
               <div>
                 <h3 className="text-base">Next Action</h3>
-                <p className="mt-1 text-sm text-secondary">{nextAction[data.order_status]}</p>
+                <p className="mt-1 text-sm text-secondary">
+                  {data.order_status === 'approved' && data.payment_status === 'paid'
+                    ? 'Pembayaran telah terverifikasi. Tim akan memproses pesanan Anda.'
+                    : nextAction[data.order_status]}
+                </p>{' '}
               </div>
               {data.can_pay && (
                 <div className="space-y-2">

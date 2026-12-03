@@ -14,7 +14,7 @@ const { createHandler } = await vite.ssrLoadModule('/server/orders-api.ts')
 const { readDatabaseConfig, readPaymentConfig, readSignatureSecret } =
   await vite.ssrLoadModule('/server/config.ts')
 const { createGateway, toVerifiedPayment } = await vite.ssrLoadModule('/server/payments.ts')
-const { orderSchema } = await vite.ssrLoadModule('/shared/orders.ts')
+const { orderSchema, checkoutSchema } = await vite.ssrLoadModule('/shared/orders.ts')
 const { isPlanId } = await vite.ssrLoadModule('/shared/pricing.ts')
 const { buildWhatsAppUrl } = await vite.ssrLoadModule('/src/utils/whatsapp.ts')
 const payload = {
@@ -422,4 +422,70 @@ test('missing configuration and invalid environment fail closed; WhatsApp fallba
   assert.equal(buildWhatsAppUrl('', 'test'), undefined)
   const message = 'Halo & terima kasih + test?'
   assert.equal(new URL(buildWhatsAppUrl('62811222333', message)).searchParams.get('text'), message)
+})
+test('sandbox configuration accepts both supported client key prefixes', () => {
+  for (const clientKey of ['SB-Mid-client-fixture', 'Mid-client-fixture']) {
+    const config = readPaymentConfig({
+      MIDTRANS_SERVER_KEY: 'SB-Mid-server-fixture',
+      MIDTRANS_CLIENT_KEY: clientKey,
+      MIDTRANS_IS_PRODUCTION: 'false',
+    })
+
+    assert.equal(config.MIDTRANS_CLIENT_KEY, clientKey)
+  }
+})
+
+test('payment configuration rejects invalid credentials and production mode', () => {
+  const config = {
+    MIDTRANS_SERVER_KEY: 'SB-Mid-server-fixture',
+    MIDTRANS_CLIENT_KEY: 'Mid-client-fixture',
+    MIDTRANS_IS_PRODUCTION: 'false',
+  }
+
+  const invalidConfigs = [
+    { MIDTRANS_CLIENT_KEY: 'invalid-client-key' },
+    { MIDTRANS_CLIENT_KEY: 'SB-Mid-server-fixture' },
+    { MIDTRANS_CLIENT_KEY: '' },
+    { MIDTRANS_CLIENT_KEY: 'Mid-client-' },
+    { MIDTRANS_SERVER_KEY: 'Mid-server-fixture' },
+    { MIDTRANS_IS_PRODUCTION: 'true' },
+  ]
+
+  for (const override of invalidConfigs) {
+    assert.throws(() => readPaymentConfig({ ...config, ...override }), {
+      code: 'PAYMENT_UNAVAILABLE',
+    })
+  }
+})
+test('checkout response accepts both supported client key prefixes', () => {
+  for (const clientKey of ['SB-Mid-client-fixture', 'Mid-client-fixture']) {
+    const result = checkoutSchema.safeParse({
+      token: 'sandbox-snap-token-fixture',
+      clientKey,
+    })
+
+    assert.equal(result.success, true)
+  }
+})
+
+test('checkout response rejects malformed tokens and client keys', () => {
+  const invalidResponses = [
+    { token: '', clientKey: 'Mid-client-fixture' },
+    { token: 'x'.repeat(513), clientKey: 'Mid-client-fixture' },
+    { token: 'valid-token', clientKey: 'invalid-key' },
+    { token: 'valid-token', clientKey: 'SB-Mid-server-fixture' },
+    { token: 'valid-token', clientKey: 'Mid-client-' },
+    { token: 'valid-token', clientKey: '' },
+    { token: 'valid-token' },
+    { clientKey: 'Mid-client-fixture' },
+    {
+      token: 'valid-token',
+      clientKey: 'Mid-client-fixture',
+      unexpected: true,
+    },
+  ]
+
+  for (const response of invalidResponses) {
+    assert.equal(checkoutSchema.safeParse(response).success, false)
+  }
 })

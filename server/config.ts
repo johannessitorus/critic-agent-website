@@ -21,7 +21,7 @@ const databaseConfig = z.object({
 })
 const paymentConfig = z.object({
   MIDTRANS_SERVER_KEY: z.string().regex(/^SB-Mid-server-[A-Za-z0-9_-]+$/),
-  MIDTRANS_CLIENT_KEY: z.string().regex(/^SB-Mid-client-[A-Za-z0-9_-]+$/),
+  MIDTRANS_CLIENT_KEY: z.string().regex(/^(?:SB-)?Mid-client-[A-Za-z0-9_-]+$/),
   MIDTRANS_IS_PRODUCTION: z.literal('false').optional(),
 })
 const webhookConfig = z.object({

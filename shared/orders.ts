@@ -98,7 +98,7 @@ export const orderReceiptSchema = z.strictObject({
 })
 export const checkoutSchema = z.strictObject({
   token: z.string().min(1).max(512),
-  clientKey: z.string().regex(/^SB-Mid-client-[A-Za-z0-9_-]+$/),
+  clientKey: z.string().regex(/^(?:SB-)?Mid-client-[A-Za-z0-9_-]+$/),
 })
 export const paymentOverviewSchema = orderOverviewSchema.extend({
   verification_available: z.boolean(),

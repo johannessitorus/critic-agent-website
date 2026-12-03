@@ -10,7 +10,7 @@ Monaco is loaded on demand through the default `@monaco-editor/loader` configura
 
 - `/pricing` presents introductory service offers. Prices and controller quantities live in `shared/pricing.ts`. Plan links use `/order?plan=<id>` with `single-controller`, `controller-bundle`, or `installation-support`.
 - Set the official WhatsApp number through `VITE_WHATSAPP_NUMBER` using international digits without a plus sign, spaces, or separators. When the number is blank or invalid, Contact Us links to Order.
-- `/about` presents the Laravel CRUD REST API research scope, methodology, and a single Products Controller example. Add verified team roles, local photo paths, descriptions, and social links to `TEAM_MEMBERS` in `src/data/about.ts` as available. The recorded research example and website demo use separate datasets.
+- `/about` introduces Critic Agent’s Laravel controller review service, product capabilities, technology, and development team. Add verified profile details to `TEAM_MEMBERS` in `src/data/about.ts` as available.
 
 ## Order and payment
 

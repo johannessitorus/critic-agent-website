@@ -12,12 +12,12 @@ export default function AboutCTA() {
       containerClassName="flex flex-wrap items-center justify-between gap-5"
     >
       <div className="max-w-xl">
-        <h2 id="about-next" className="text-2xl">
-          See the Evaluation Workflow
+        <h2 id="about-next" lang="en" className="text-2xl">
+          See a Controller Review
         </h2>
         <p className="mt-2 text-sm text-secondary">
-          Bandingkan controller sebelum dan sesudah revisi di simulasi interaktif, atau lihat
-          cakupan layanan yang ditawarkan.
+          Coba simulasi untuk melihat contoh temuan dan revisi controller, atau bandingkan paket
+          layanan untuk proyek Anda.
         </p>
       </div>
       <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap">
